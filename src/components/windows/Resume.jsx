@@ -1,0 +1,14 @@
+import './resume.scss'
+import Macwindow from './Macwindow'
+
+const Resume = ({windowName , setWindowsState}) => {
+  return (
+    <Macwindow windowName={windowName} setWindowsState={setWindowsState}>
+            <div className="resume-window">
+                <embed src="/resume.pdf" frameborder="0"></embed>
+            </div>
+    </Macwindow>
+  )
+}
+
+export default Resume
