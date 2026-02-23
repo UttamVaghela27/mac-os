@@ -2,7 +2,7 @@ import "./cli.scss"
 import Macwindow from './Macwindow'
 import Terminal from 'react-console-emulator'
 
-const Cli = ({windowName , setWindowsState}) => {
+const Cli = (props) => {
     const commands = {
         about: {
             description: 'About me',
@@ -66,7 +66,7 @@ Happy exploring! 🚀
 `
 
     return (
-        <Macwindow windowName={windowName} setWindowsState={setWindowsState}>
+        <Macwindow {...props}>
             <div className="cli-window">
                 <Terminal
                     commands={commands}

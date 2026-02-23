@@ -16,17 +16,75 @@ const App = () => {
     spotify:false,
     cli:false
   })
+
+  const [zMap, setZMap] = useState({
+    github: 1,
+    note: 1,
+    resume: 1,
+    spotify: 1,
+    cli: 1
+  })
+
+  const [topZ, setTopZ] = useState(10)
+
+  const bringToFront = (name) => {
+    setTopZ(prev => {
+      const next = prev + 1
+      setZMap(z => ({ ...z, [name]: next }))
+      return next
+    })
+  }
+
   return (
-   <main>
+    <main>
       <Nav/>
       <Docs windowsState={windowsState} setWindowsState={setWindowsState}/>
-      {windowsState.github && <Github windowName="github" setWindowsState={setWindowsState}/>}
-      {windowsState.note && <Note windowName="note" setWindowsState={setWindowsState}/>}
-      {windowsState.resume && <Resume windowName="resume" setWindowsState={setWindowsState}/>}
-      {windowsState.spotify && <Spotify windowName="spotify" setWindowsState={setWindowsState}/>}
-      {windowsState.cli && <Cli windowName="cli" setWindowsState={setWindowsState}/>}
-     
-   </main>
+
+      {windowsState.github && (
+        <Github
+          windowName="github"
+          zIndex={zMap.github}
+          bringToFront={bringToFront}
+          setWindowsState={setWindowsState}
+        />
+      )}
+
+      {windowsState.note && (
+        <Note
+          windowName="note"
+          zIndex={zMap.note}
+          bringToFront={bringToFront}
+          setWindowsState={setWindowsState}
+        />
+      )}
+
+      {windowsState.resume && (
+        <Resume
+          windowName="resume"
+          zIndex={zMap.resume}
+          bringToFront={bringToFront}
+          setWindowsState={setWindowsState}
+        />
+      )}
+
+      {windowsState.spotify && (
+        <Spotify
+          windowName="spotify"
+          zIndex={zMap.spotify}
+          bringToFront={bringToFront}
+          setWindowsState={setWindowsState}
+        />
+      )}
+
+      {windowsState.cli && (
+        <Cli
+          windowName="cli"
+          zIndex={zMap.cli}
+          bringToFront={bringToFront}
+          setWindowsState={setWindowsState}
+        />
+      )}
+    </main>
   )
 }
 
