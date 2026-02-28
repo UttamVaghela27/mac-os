@@ -5,7 +5,7 @@ const Resume = (props) => {
   return (
     <Macwindow {...props}>
       <div className="resume-window">
-        <embed src="/uttam-resume.pdf" frameBorder="0" />
+        <embed src="/uttam vaghela.pdf" frameBorder="0" />
       </div>
     </Macwindow>
   )
